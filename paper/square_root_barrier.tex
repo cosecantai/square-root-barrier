@@ -1,0 +1,903 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={Sidhartha Mani and Pranjal Mittal},pdftitle={Beyond the Square-Root Barrier: Sharp Coefficient Inequalities and Extremal Rooted Forests}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\repo}{https://github.com/cosecantai/upper-matching-conjecture}
+\emergencystretch=1.5em
+
+\title[Beyond the square-root barrier]{Beyond the Square-Root Barrier: Sharp Coefficient Inequalities and Extremal Rooted Forests}
+\author{Sidhartha Mani}
+\author{Pranjal Mittal}
+\address{Coresource AI, Inc., San Francisco, CA, USA}
+\email[S. Mani]{sid@coresource.ai}
+\email[P. Mittal]{pranjal@coresource.ai}
+
+\subjclass[2020]{60E15, 60E05, 05C30, 05C50, 05A20, 26D05}
+\keywords{Poisson binomial distribution, convex order, elementary symmetric functions, rooted spanning forests, coefficient comparison}
+
+
+\begin{document}
+\begin{abstract}
+We extend Hoeffding's convex-order theorem for Poisson binomial
+distributions to every order $2\le m\le n$. Fix the first $m-1$ moments
+of a sum $S$ of $n$ independent Bernoulli variables. We characterize the
+unique pair of laws that give sharp lower and upper bounds on $\E f(S)$
+simultaneously for all functions with nonnegative $m$th forward differences.
+For $m=2$ the upper law is binomial.
+
+The same two multisets of success probabilities extremize every elementary
+symmetric function and every consecutive ratio. A nonnegative expansion
+of the coefficient gaps yields the probability comparison. Applied to
+Laplacian spectra, the result shows that among triangle-free $d$-regular
+graphs on $2dr$ vertices, $r$ copies of $K_{d,d}$ minimize the number of
+rooted spanning forests with each prescribed number of edges. We extend
+this comparison to all degrees and girths for which the Moore bound is
+attained. A separate Fourier argument removes the square-root loss at
+large variance when the difference of logarithmic derivatives has a
+positive rational representation of bounded degree.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Among sums of $n$ independent Bernoulli variables of given mean, the
+binomial law maximizes the expectation of every convex function~\cite{Hoeffding}.
+What if we also fix the variance? We show that a single pair of laws gives
+sharp bounds for every function with nonnegative third forward differences.
+Corollary~\ref{cor:bernoulli} extends this comparison to higher orders. The proof uses products of linear factors,
+which arise also in the enumeration of rooted forests.
+
+\subsection*{An application to rooted forests}
+A spanning forest of a finite simple graph $G$ is a cycle-free spanning subgraph.
+We distinguish one vertex in each component as its root, including the unique
+vertex of each isolated component. Let $R_k(G)$ count these rooted spanning
+forests with $k$ edges. A forest with component sizes $s_1,\ldots,s_{n-k}$
+contributes $\prod_i s_i$ to this count.
+
+\begin{theorem}\label{thm:forest}
+Let $d,r\ge1$ be integers, let $G$ be a triangle-free $d$-regular graph on
+$n=2dr$ vertices and put $H=rK_{d,d}$. Then
+\begin{equation}\label{eq:forest}
+ R_k(G)\ \ge\ R_k(H)
+ =[z^k](1+dz)^{n-2r}(1+2dz)^r \qquad (0\le k\le n).
+\end{equation}
+The counts agree for $k\le\min(3,n)$. If $G\not\cong H$, the ratio
+$R_k(G)/R_k(H)$ increases strictly at every step from $k=3$ up to $k=n-r$,
+whenever this range is nonempty. In particular, the inequality is strict for
+$4\le k\le n-r$.
+\end{theorem}
+
+For example, the hexagonal prism and $2K_{3,3}$ are triangle-free cubic graphs
+on twelve vertices. They have the same first four counts, starting with the empty
+forest. At four edges the prism has $32\,910$ rooted forests and $2K_{3,3}$
+has $32\,886$. The gap is twice the difference in their four-cycle counts.
+Section~\ref{sec:moore} proves the corresponding result at higher girth, with
+the Petersen and Heawood graphs among the extremizers.
+
+\subsection*{Two routes to coefficient comparison}
+Sections~\ref{sec:moment} and~\ref{sec:shift} use the first few coefficients
+of a product to identify two extremal multisets of factors. This gives exact
+inequalities even at the ends of the coefficient range. Independently,
+Section~\ref{sec:fourier} extends the Fourier argument of Mani and
+Mittal~\cite{MM} from upper matching to products with a suitable difference
+of logarithmic derivatives. It retains arbitrarily small gaps at large
+variance. Section~\ref{sec:link} applies this criterion to rooted forests.
+
+\section{Extremizers at fixed power sums}\label{sec:moment}
+
+Write $P_x(z)=\prod_{i=1}^n(1+x_i z)=\sum_k e_k(x)z^k$. We set $e_0=1$
+and take coefficients outside the degree range to be zero. Define
+\[
+ \rho_j(x)=\frac{e_{j+1}(x)}{e_j(x)}\quad (0\le j<n),
+ \qquad \text{with the convention } 0/0=0.
+\]
+Let $B>0$ and $2\le m\le n$. For fixed real numbers $s_1,\ldots,s_{m-1}$,
+suppose that
+\[
+ \mathcal X=\left\{x\in[0,B]^n:\ \sum_{i=1}^n x_i^j=s_j
+     \text{ for } 1\le j<m\right\}
+\]
+is nonempty. We identify vectors that differ by a permutation. Newton's identities
+show that these constraints are equivalent to fixing $e_1,\ldots,e_{m-1}$.
+
+Select $m$ entries of $x$, respecting multiplicities, and order them as
+$a_1\le\cdots\le a_m$. Set $a_0=0$ and $a_{m+1}=B$. Call the selection
+\emph{lowering} if $a_i<a_{i+1}$ for every even $i$ in $0\le i\le m$,
+and \emph{raising} if this holds for every odd $i$ in that range.
+For example, a lowering selection for $m=4$ has
+$0<a_1\le a_2<a_3\le a_4<B$.
+
+\begin{theorem}\label{thm:moment}
+There is exactly one multiset $u\in\mathcal X$ with no lowering selection,
+and exactly one $v\in\mathcal X$ with no raising selection. For every
+$x\in\mathcal X$,
+\begin{align}
+ e_k(u)&\le e_k(x)\le e_k(v) &&(0\le k\le n),\label{eq:coeff}\\
+ \rho_j(u)&\le \rho_j(x)\le \rho_j(v) &&(0\le j<n).\label{eq:ratio}
+\end{align}
+If $x\ne u$ and $k\ge m$ with $e_k(x)>0$, then $e_k(x)>e_k(u)$ and
+$\rho_{k-1}(x)>\rho_{k-1}(u)$. The analogous strict upper bounds hold
+when $x\ne v$, $k\ge m$ and $e_k(v)>0$.
+\end{theorem}
+
+\subsection*{Related results}
+For the first free coefficient, Meguerditchian~\cite{Meg} and Lien and Schabert~\cite[Theorem~2.12]{LS}
+describe extrema of this coefficient by alternating multiplicities on
+hyperbolic slices and their strata. Here all roots must lie in a given closed interval. Kova\v{c}ec, Kuhlmann and Riener~\cite[Theorem~2]{KKR} study
+linear combinations of elementary symmetric functions with prescribed
+initial coefficients. Mattner~\cite[Theorem~1.2]{Mattner} proves that on
+a box with $m-1$ prescribed power sums a symmetric multi-affine objective
+attains its maximum with at most $m-1$ distinct interior coordinates.
+Our question concerns a common optimizer for all coefficients and consecutive
+ratios, and the expansion of the whole difference in Section~\ref{sec:shift}.
+
+\subsection*{A perturbation}
+Suppose $a_1,\ldots,a_m$ is a lowering or raising selection.
+Put $\eta=-1$ for lowering and $\eta=1$ for raising. For sufficiently small
+$\epsilon>0$, all $m$ roots of
+\[
+ U_\epsilon(t)=\prod_{i=1}^m(t-a_i)+(-1)^m\eta\epsilon
+\]
+belong to $[0,B]$. To see this, choose a test point $t_i$ strictly between
+$a_i$ and $a_{i+1}$ whenever the gap is positive. In a zero gap put
+$t_i=a_i$. The selected strict gaps separate all zero gaps, so
+$t_0<\cdots<t_m$. At a positive gap the sign of $U_\epsilon(t_i)$ is
+$(-1)^{m-i}$ by continuity. At a zero gap it is the same sign because
+$\eta=(-1)^i$ there. Thus every interval $(t_{i-1},t_i)$ contains a root.
+
+Replacing the selected entries by these roots preserves the first $m-1$
+elementary symmetric functions of the selection. If $x'$ is the new vector
+and $W(z)=\sum_\ell w_\ell z^\ell$ is the product over the unselected
+coordinates, we have $x'\in\mathcal X$ and
+\begin{equation}\label{eq:move}
+ P_{x'}(z)=P_x(z)+\eta\epsilon z^m W(z).
+\end{equation}
+In particular $e_m$ changes strictly in the indicated direction.
+
+\subsection*{Uniqueness}
+Every minimizer of $e_m$ has no lowering selection, and a minimizer exists
+by compactness. Suppose $x,y\in\mathcal X$ are distinct multisets. Let
+\[
+ D(t)=\#\{i:x_i\le t\}-\#\{i:y_i\le t\}.
+\]
+For $0\le j\le m-2$, integrating each step function gives
+\[
+ \int_0^B t^j D(t)\,dt
+   =\frac{\sum_i y_i^{j+1}-\sum_i x_i^{j+1}}{j+1}=0.
+\]
+Hence $D$ changes sign at least $m-1$ times, ignoring zero intervals.
+Otherwise a polynomial with a simple root at each sign change and a suitable
+overall sign would have degree at most $m-2$ and positive integral against $D$.
+Choose $0<t_1<\cdots<t_m<B$ with alternating nonzero signs, away from the jumps.
+
+Interchange $x$ and $y$ if necessary to have $D(t_1)<0$. Each transition
+from a negative to a positive value supplies at least two entries of $x$
+in $(t_i,t_{i+1}]$, since $D$ is integer valued. Take two from each such
+interval. For odd $m$ take one more in $(t_m,B]$, possible since
+$D(t_m)<0=D(B)$. These entries form a lowering selection in $x$.
+Thus at most one multiset can lack such a selection.
+
+For raising, orient the signs so that $D(t_1)>0$. Take one entry of $x$ in
+$[0,t_1]$, two at each negative-to-positive transition and, for even $m$,
+one in $(t_m,B]$. This is a raising selection. Existence follows by maximizing
+$e_m$, proving both uniqueness assertions.
+
+\subsection*{All coefficients and ratios}
+To minimize $e_k$, choose among its minimizers one with the smallest $e_m$.
+By \eqref{eq:move} any lowering selection would either decrease $e_k$ or
+preserve it and decrease $e_m$. The chosen vector must therefore be $u$.
+The same argument with both extrema reversed gives $v$. For strictness on
+the lower side, a lowering selection has $m$ positive entries. If $e_k(x)>0$
+and $k\ge m$, at least $k-m$ positive entries remain, so $w_{k-m}>0$.
+For the upper side, a raising selection has at most one zero. If $e_k(x)>0$
+the same strict improvement holds, and if $e_k(x)=0<e_k(v)$ the claim is immediate.
+
+The functions $\rho_j$ are continuous even at a zero denominator. Indeed,
+if $x_{(j+1)}$ is the $(j+1)$st largest coordinate, deleting the smallest
+factor of each $(j+1)$-fold product gives
+$e_{j+1}\le n x_{(j+1)}e_j$. This bound tends to zero for the quotient
+as the vector approaches a point with fewer than $j$ positive entries.
+
+For $j<m-1$ the ratio is fixed. For $j\ge m-1$, write $h=j-m$ and
+$\prod_{i=1}^m(1+a_i z)=\sum_i b_i z^i$. Then
+\begin{equation}\label{eq:minor}
+ w_{h+1}e_j(x)-w_h e_{j+1}(x)
+  =\sum_{i=0}^m b_i
+    \bigl(w_{h+1}w_{h+m-i}-w_hw_{h+m-i+1}\bigr)\ge0.
+\end{equation}
+Indeed the $w_\ell$ are positive on their support with decreasing consecutive
+ratios by Newton's inequalities. The inequality also holds for $h=-1$
+with $w_{-1}=0$. If $e_{j+1}(x)>0$, the left side is strictly positive.
+For $h=-1$ it equals $e_j(x)$. For $h\ge0$ the term $i=m-1$ is positive
+since $b_{m-1}>0$, $w_{h+1}>0$ and $w_{h+1}^2>w_hw_{h+2}$.
+
+By cross multiplication, \eqref{eq:move} and \eqref{eq:minor} show that
+lowering decreases $\rho_j$ weakly and raising increases it weakly.
+A zero denominator causes no difficulty since a lowering move preserves
+the number of positive entries and a raising move can only increase it.
+Breaking ties by $e_m$ as before proves \eqref{eq:ratio}. The strict part
+of \eqref{eq:minor} proves the remaining assertions, with a zero starting
+ratio on the upper side handled by direct comparison to $\rho_j(v)>0$
+when $e_{j+1}(v)>0$. This proves Theorem~\ref{thm:moment}.
+\hfill$\square$
+
+\section{An expansion for the coefficient gaps}\label{sec:shift}
+
+The perturbation controls the expansion of a difference at the negative
+argument $-1/B$. This yields inequalities among the coefficient gaps at zero.
+
+\begin{theorem}\label{thm:shift}
+Use the notation of Theorem~\ref{thm:moment}. Take $(a,b)=(u,x)$ or
+$(a,b)=(x,v)$, and set $\Delta_k=e_k(b)-e_k(a)$. There are unique
+$c_0,\ldots,c_{n-m}\ge0$ such that
+\begin{equation}\label{eq:shift}
+ P_b(z)-P_a(z)=z^m\sum_{j=0}^{n-m}c_j(1+Bz)^j,\qquad
+ \sum_{j=0}^{n-m}c_j=\Delta_m .
+\end{equation}
+Consequently for $0\le h\le n-m$,
+\begin{equation}\label{eq:envelope}
+ \Delta_h^*:=\frac{\Delta_{m+h}}{B^h}
+   =\sum_{j=h}^{n-m}\binom jh c_j
+   \ \le\ \binom{n-m}{h}\Delta_m .
+\end{equation}
+In particular $(h+1)\Delta^*_{h+1}\le(n-m-h)\Delta^*_h$ for $h<n-m$.
+\end{theorem}
+
+\begin{proof}
+Fix $j$. For $y\in\mathcal X$, take the coefficient of $w^j$ in
+\[
+ \left.\frac{P_y(z)-\sum_{i=0}^{m-1}e_i(y)z^i}{z^m}
+ \right|_{z=(w-1)/B}.
+\]
+This is a continuous function of $y$. Under a lowering move it decreases
+by $\epsilon$ times the coefficient of $w^j$ in
+\[
+ W((w-1)/B)=\prod_{i\ \mathrm{unselected}}
+       \left(1-\frac{y_i}B+\frac{y_i}B w\right).
+\]
+That coefficient is nonnegative. Among minimizers choose one minimizing
+$e_m$. A lowering move would contradict one of these two minimality
+conditions, so the chosen vector is $u$. Reversing the argument puts the
+maximum at $v$. Subtracting proves the sign assertion in \eqref{eq:shift}
+since all terms of degree less than $m$ agree. The substitution is invertible,
+so the expansion is unique. Set $z=0$ after division by $z^m$ to obtain
+the sum of the weights. The binomial theorem gives \eqref{eq:envelope},
+and $(h+1)\binom j{h+1}=(j-h)\binom jh$ for $j\ge h$ gives the final bound.
+\end{proof}
+
+\subsection*{A higher-order extension of Hoeffding's comparison}
+Let $S_p=\sum_{i=1}^n X_i$, where the $X_i$ are independent Bernoulli
+variables with $\Pr(X_i=1)=p_i\in[0,1]$. The law of $S_p$ is called
+Poisson binomial. For a function
+$f$ on $\{0,\ldots,n\}$ put $\Delta f(j)=f(j+1)-f(j)$. We write
+$S\le_{m\text{-}\mathrm{cx}} T$ if $\E f(S)\le\E f(T)$ for every $f$ with
+$\Delta^m f(j)\ge0$ for $0\le j\le n-m$.
+
+\begin{corollary}\label{cor:bernoulli}
+Fix $2\le m\le n$ and prescribe feasible values of $\E S_p^j$ for
+$1\le j<m$. There are unique multisets $p^-,p^+$ of $n$ success
+probabilities such that both sums have the prescribed moments and
+\[
+ S_{p^-}\le_{m\text{-}\mathrm{cx}} S_p\le_{m\text{-}\mathrm{cx}} S_{p^+}
+\]
+for every admissible $p$. They are the multisets without a lowering or
+a raising selection, respectively, in Theorem~\ref{thm:moment} with $B=1$.
+If $\Delta^m f$ is everywhere positive, equality in either expectation
+bound forces $p$ to be the corresponding extremal multiset.
+\end{corollary}
+
+\begin{proof}
+The identity $\E\binom{S_p}{j}=e_j(p)$ follows by counting the $j$-subsets
+of successful trials. Since $\binom{t}{j}$ has degree $j$ and nonzero leading
+coefficient, the moment constraints are equivalent to fixing
+$e_1(p),\ldots,e_{m-1}(p)$. Newton's identities give the power sums in
+Theorem~\ref{thm:moment}.
+
+The probability generating function is $\E w^{S_p}=P_p(w-1)$. For
+$(a,b)=(p^-,p)$ or $(p,p^+)$, substitute $z=w-1$ into \eqref{eq:shift}.
+Pairing the coefficients of $w^j(w-1)^m$ with $f$ gives $\Delta^m f(j)$,
+hence
+\begin{equation}\label{eq:convex}
+ \E f(S_b)-\E f(S_a)=\sum_{j=0}^{n-m}c_j\Delta^m f(j).
+\end{equation}
+All weights are nonnegative. If their sum is zero, \eqref{eq:shift}
+gives $P_a=P_b$. The roots determine the nonzero parameters and the
+degree determines the number of zeros since $n$ is fixed. Thus $a\ne b$
+forces at least one positive weight, proving the strict assertion.
+Taking $f(t)=\binom{t}{m}$ gives $\Delta^m f=1$, so no other multiset can
+attain either bound for all tests simultaneously.
+\end{proof}
+
+Conversely, prescribing $\Delta^m f$ arbitrarily by recursion shows that
+the order inequalities imply $c_j\ge0$ for every $j$. Individual tests
+may have ties, as all polynomials of degree less than $m$ do.
+
+For $m=2$ and mean $\mu$, the selection criterion gives $p_i^+=\mu/n$
+for all $i$, recovering Hoeffding's comparison~\cite{Hoeffding}. The lower
+list has $\lfloor\mu\rfloor$ ones, the fractional part of $\mu$ if nonzero
+and zeros elsewhere.
+
+For each fixed test function, Mattner~\cite[Theorem~1.1]{Mattner} gives
+an optimizer with at most $m-1$ distinct interior probabilities. Here one
+pair works for all $m$-convex tests. The extrema over all laws on
+$\{0,\ldots,n\}$ with the same moments~\cite{CDV} can differ from ours.
+
+\subsection*{Three trials with fixed mean and variance}
+Let $n=m=3$, $\E S=1$ and $\Var S=1/2$. Both
+$p^-=(0,1/2,1/2)$ and $p^+=(1/6,1/6,2/3)$ meet the constraints.
+The first admits no lowering selection and the second no raising selection.
+Since $\binom S3$ indicates three successes, the corollary gives the
+sharp bounds $0\le\Pr(S=3)\le (1/6)^2(2/3)=1/54$.
+For arbitrary laws on $\{0,1,2,3\}$ with the same moments,
+$3\Pr(S=3)\le\E\binom S2=1/4$. The law with masses $(1/6,3/4,0,1/12)$
+attains $1/12$.
+
+\subsection*{An example of the shifted expansion}
+Take $B=4$, $m=2$ and four entries with sum eight. The minimizer
+$a=(0,0,4,4)$ has no lowering selection. For $b=(1,1,3,3)$ we get $P_b-P_a=z^2(6+24z+9z^2)$.
+Writing $w=1+4z$, the quotient becomes
+$9/16+(78/16)w+(9/16)w^2$, exhibiting the three nonnegative weights.
+
+\section{Rooted spanning forests}\label{sec:forest}
+
+The coefficientwise order on Laplacian polynomials has been studied,
+for example, for trees with given diameter by Ili\'c~\cite{Ilic}.
+For regular graphs we use the spectral constraints arising from girth.
+The counts here include a choice of root in each component. Bounds on the
+total number of unrooted forests, such as those of Xu and Xu~\cite{XX}
+for connected regular graphs, concern a different statistic.
+
+Let $L_G$ be the combinatorial Laplacian of $G$ and let $\lambda(G)$ be
+its eigenvalue multiset. The matrix--forest theorem~\cite{CS} gives
+\begin{equation}\label{eq:matrix}
+ \sum_{k=0}^n R_k(G)z^k=\det(I+zL_G)=P_{\lambda(G)}(z).
+\end{equation}
+For completeness, orient the edges arbitrarily and let $U$ be the signed
+vertex-edge incidence matrix. Then $L_G=UU^\top$. Expanding principal minors
+and applying Cauchy--Binet gives the coefficient of $z^k$ as a sum of squared
+$k$-row, $k$-column minors of $U$. A cycle makes the corresponding columns
+dependent. For a forest the minor is nonzero precisely when one row per
+component is omitted. Indeed each tree needs exactly one fewer row than
+vertices, and deleting its root row yields determinant $\pm1$ by successive
+leaf removal. Thus the omitted rows choose the roots.
+
+\begin{proof}[Proof of Theorem~\ref{thm:forest}]
+If $n<4$ then $G=H=K_2$, so assume $n\ge4$. Write $L_G=dI-A$ with $A$ the adjacency matrix. All eigenvalues of $L_G$
+belong to $[0,2d]$, since $\|A\|\le d$. The first three traces are
+\[
+ \tr L_G=nd,\qquad \tr L_G^2=n(d^2+d),\qquad
+ \tr L_G^3=n(d^3+3d^2).
+\]
+Here $\tr A=0$, $\tr A^2=nd$ and $\tr A^3=0$ by triangle-freeness.
+The same identities hold for $H$, whose Laplacian has spectrum
+\[
+  0\ \text{with multiplicity }r,\quad
+  d\ \text{with multiplicity }n-2r,\quad
+  2d\ \text{with multiplicity }r.
+\]
+This follows by separating the constant and zero-sum vectors on the two
+sides of each block. A lowering selection for $m=4$ needs two distinct
+values strictly between $0$ and $2d$. The spectrum of $H$ has at most one such value.
+Thus Theorem~\ref{thm:moment} and \eqref{eq:matrix} give both comparisons.
+
+To check strictness, the nullity of $L_G$ equals the number of connected
+components, by its quadratic form. In each component the endpoints of an
+edge have disjoint neighborhoods of size $d$, so there are at least $2d$
+vertices. In case of equality the two neighborhoods partition the component
+into independent sets, and regularity forces $K_{d,d}$. Thus a graph
+cospectral with $H$ is isomorphic to $H$. Otherwise the rank of $L_G$
+exceeds $n-r$ and strictness follows from Theorem~\ref{thm:moment}.
+\end{proof}
+
+For $k>n-r$, $R_k(H)=0$, and equality in \eqref{eq:forest} holds exactly
+when $k$ exceeds the rank of $L_G$.
+
+\begin{corollary}\label{cor:cycles}
+Write $c_4(J)$ for the number of unoriented four-cycles in $J$. Under the
+hypotheses of Theorem~\ref{thm:forest}, for $4\le k\le n-r$,
+\[
+ \frac{R_k(G)}{R_k(H)}
+ \ \ge\ 1+\frac{2\bigl(c_4(H)-c_4(G)\bigr)}{R_4(H)} .
+\]
+\end{corollary}
+\begin{proof}
+Counting closed walks of length four gives
+$\tr A^4=nd(2d-1)+8c_4(G)$. The walks that return to the start at step
+two contribute $nd^2$, and the other walks with a repeated vertex contribute
+$nd(d-1)$. Expanding $\tr(dI-A)^4$, only $\tr A^4$ varies.
+Newton's fourth identity now gives
+$R_4(G)-R_4(H)=(\tr L_H^4-\tr L_G^4)/4=2(c_4(H)-c_4(G))$.
+Apply the ratio comparison.
+\end{proof}
+
+\section{Regular graphs of prescribed girth}\label{sec:moore}
+
+Let $d\ge2$ and $g\ge3$ be integers. The Moore bound for the number of vertices in a
+$d$-regular graph of girth at least $g$ is
+\[
+ M(d,g)=
+ \begin{cases}
+  1+d\sum_{j=0}^{s-1}(d-1)^j & g=2s+1,\\[2pt]
+  2\sum_{j=0}^{s-1}(d-1)^j & g=2s.
+ \end{cases}
+\]
+For background see Exoo and Jajcay~\cite{EJ}. Call a component attaining
+this bound a \emph{Moore component} for $(d,g)$. Such components need
+not exist for given $d,g$. We write $c_g(G)$ for the number of unoriented
+cycles of length $g$.
+
+\begin{theorem}\label{thm:moore}
+Suppose a Moore component exists for $(d,g)$. Let $H$ be a union of $r\ge1$
+such components and let $G$ be any $d$-regular graph of girth at least $g$
+on $n=rM(d,g)$ vertices. Then
+\[
+ R_k(G)\ge R_k(H)\quad(0\le k\le n),\qquad
+ \frac{R_{k+1}(G)}{R_{k+1}(H)}\ge
+ \frac{R_k(G)}{R_k(H)}\quad(0\le k<n-r).
+\]
+The counts agree for $k<g$, and
+\begin{equation}\label{eq:first}
+ R_g(G)-R_g(H)=2\bigl(c_g(H)-c_g(G)\bigr).
+\end{equation}
+If every component of $G$ attains the bound, the counts agree throughout.
+Otherwise the first inequality is strict for $g\le k\le\operatorname{rank}L_G$
+and the second for $g-1\le k<n-r$.
+\end{theorem}
+
+\begin{proof}
+We first determine the common moments, then bound the number of distinct
+eigenvalues of the comparator.
+
+\smallskip
+\noindent\emph{Closed walks.}
+A closed walk of length $j<g$ reduces to the empty walk by deleting immediate
+reversals, since a nonempty reduced closed walk contains a cycle. The number
+of such reducible walks per starting vertex depends only on $d,j$. Indeed,
+they lift to closed walks in the $d$-regular covering tree, and every closed
+walk there projects to a reducible walk. At length $g$ the additional walks
+are exactly the $2g$ rooted, oriented traversals of each $g$-cycle. Thus the
+first $g-1$ adjacency power sums agree, and at order $g$ the difference is
+$2g(c_g(G)-c_g(H))$. Passing to $L=dI-A$ multiplies the latter difference
+by $(-1)^g$. Newton's identities and \eqref{eq:matrix} give \eqref{eq:first}
+and equality for smaller $k$.
+
+\smallskip
+\noindent\emph{Spectrum at the bound.}
+For a connected component let $A$ denote its adjacency matrix. Define
+$F_0(t)=1$, $F_1(t)=t$, $F_2(t)=t^2-d$ and
+\[
+ F_j(t)=tF_{j-1}(t)-(d-1)F_{j-2}(t)\qquad (j\ge3).
+\]
+The entries of $F_j(A)$ count walks of length $j$ with no immediate
+reversal. The recurrence subtracts the extensions ending in a reversal,
+with $d-1$ choices for the penultimate step after a nonempty prefix.
+For $2j<g$ two different such paths of length at most $j$ between the
+same endpoints would give a shorter cycle. Hence $F_j(A)$ is the matrix
+indicating pairs at distance $j$.
+
+If $g=2s+1$, the ball of radius $s$ about any vertex contains exactly
+$M(d,g)$ vertices by this path count. At equality,
+$\sum_{j=0}^s F_j(A)$ is the all-ones matrix. On the orthogonal complement
+of the constants the adjacency eigenvalues therefore satisfy a common
+monic equation of degree $s$. Across the union $H$ there are at most
+$s$ distinct positive Laplacian eigenvalues.
+
+If $g=2s$, start at an edge and grow two trees to depth $s-1$, avoiding
+the initial edge. All their vertices are distinct, since a collision would
+give a cycle of length at most $2s-1$. This proves the even bound. At
+equality every vertex is within distance $s-1$ of an endpoint of every
+edge. In particular, from any fixed vertex all distances are at most $s$,
+and no two vertices at distance $s$ are adjacent. Edges within an earlier
+distance layer would give an odd cycle of length at most $2s-1$. The
+component is therefore bipartite. The matrix
+\[
+ \sum_{\substack{0\le j\le s-1\\ j\equiv s-1\pmod 2}} F_j(A)
+\]
+indicates all pairs on the same side if $s-1$ is even and on opposite
+sides otherwise. It vanishes on vectors with sum zero on both sides.
+The sum and difference of the side indicators span the eigenspaces for
+$d$ and $-d$, respectively, by connectivity and bipartiteness.
+Every other adjacency eigenvalue thus satisfies a common monic equation
+of degree $s-1$. Across $H$ there are at most $s-1$ distinct Laplacian
+eigenvalues strictly between $0$ and $2d$.
+
+\smallskip
+\noindent\emph{Comparison.}
+Apply Theorem~\ref{thm:moment} with $m=g$, $B=2d$. For odd $g$ a lowering
+selection requires $s+1$ distinct positive values, and for even $g$ it
+requires $s$ distinct interior values. Neither is possible for $H$.
+Thus every such union has the same minimizing spectrum. If $G$ has a
+larger component, it has fewer than $r$ components and hence larger
+Laplacian rank. The strict statements follow from Theorem~\ref{thm:moment}
+and positivity of the coefficients up to the rank.
+\end{proof}
+
+\begin{corollary}\label{cor:envelope}
+Under the hypotheses of Theorem~\ref{thm:moore}, let
+$D_k=R_k(G)-R_k(H)$ and $C=c_g(H)-c_g(G)$. For $0\le h\le n-g$,
+\[
+ 0\le D_{g+h}\le 2C\binom{n-g}{h}(2d)^h.
+\]
+In fact $(h+1)D_{g+h+1}\le 2d(n-g-h)D_{g+h}$ whenever $h<n-g$.
+\end{corollary}
+\begin{proof}
+The two spectra give the pair $(u,x)$ of Theorem~\ref{thm:shift} with
+$B=2d$ and $m=g$. Apply \eqref{eq:envelope} with $\Delta_g=2C$.
+\end{proof}
+
+There is also a consequence for random forests. Give a rooted forest with
+$k$ edges weight $t^k$ for fixed $t>0$ and normalize on each graph separately.
+Then the probability of having at least $s$ edges is at least as large in
+$G$ as in $H$ for every $s$. Indeed, for $i<s\le j$ we have
+$R_i(H)R_j(G)\ge R_i(G)R_j(H)$ by Theorem~\ref{thm:moore}, including the
+cases where $R_j(H)=0$. Multiply by $t^{i+j}$ and sum over these pairs
+to get the cross-multiplied probability inequality.
+
+\subsection*{Examples}
+For $g=3$ one obtains unions of $K_{d+1}$, with no girth restriction beyond
+simplicity. The case $g=4$ gives Theorem~\ref{thm:forest}. For $d=3$ and
+$g=5$ the Petersen graph attains the bound. On twenty vertices two copies
+have $24$ pentagons and the dodecahedral graph has $12$, giving a difference
+of $24$ rooted forests with five edges by \eqref{eq:first}.
+
+For $g=6$ the incidence graph of a projective plane of order $q$ has degree
+$d=q+1$ and $2(q^2+q+1)=M(d,6)$ vertices. It is bipartite and has no
+four-cycle since two points determine one line. Thus the comparison applies
+to every union of these incidence graphs, including unions of the Heawood
+graph when $q=2$.
+
+\section{A comparison from logarithmic derivatives}\label{sec:fourier}
+
+Davies, Jenssen, Perkins and Roberts~\cite{DJPR} use stability to compare
+coefficients of partition functions for regular graphs.
+The next argument, independent of Theorem~\ref{thm:moment}, gives a direct
+extension of the Fourier method in \cite[\S3]{MM}. It permits arbitrarily
+small gaps and requires no fixed power sums. The condition is stable under
+products and dilations, as used in Corollary~\ref{cor:products}.
+
+Let $P,Q$ be finite products of factors $1+az$ with $a\ge0$. For $A=P,Q$
+and $x>0$ define
+\[
+ p_A(j;x)=\frac{x^j[z^j]A}{A(x)},\quad
+ \mu_A(x)=\frac{xA'(x)}{A(x)},\quad V_A(x)=x\mu_A'(x).
+\]
+These are the mass function, mean and variance of a sum of independent
+Bernoulli variables with parameters $ax/(1+ax)$, one per factor.
+Put $D(x)=\log(P(x)/Q(x))$ and $E(x)=xD'(x)=\mu_P(x)-\mu_Q(x)$.
+
+\begin{theorem}\label{thm:transfer}
+Fix an integer $s\ge1$. Suppose
+\begin{equation}\label{eq:kernel}
+ E(x)=\sum_{\nu} c_\nu
+  \frac{x^{j_\nu}}{\prod_{\ell=1}^{h_\nu}(1+b_{\nu\ell}x)},\qquad
+ c_\nu>0,\quad b_{\nu\ell}\ge0,\quad
+ 1\le j_\nu\le s,\quad 0\le h_\nu\le s
+\end{equation}
+is a nonempty finite sum. There exists $V_0(s)$ such that whenever
+$\mu_P(x)=k$ is an integer and $V=V_P(x)\ge V_0(s)$,
+\[
+                 [z^k]P>[z^k]Q.
+\]
+The cutoff is independent of the degrees, the number of summands and their
+weights. For $D(x)\le\log(10\sqrt{1+V})$ we have, with $C_s$ depending only on $s$,
+\begin{equation}\label{eq:relative}
+ \frac{[z^k]Q}{[z^k]P}
+ \le e^{-D(x)}\left(1+C_s\frac{D(x)}{\sqrt V}\right).
+\end{equation}
+\end{theorem}
+
+We isolate the step that turns a bound on a circle integral into a
+comparison of coefficients. Define
+\[
+ I=\frac1{2\pi}\int_{-\pi}^{\pi}
+ \left|\frac{P(xe^{it})}{P(x)}-\frac{Q(xe^{it})}{Q(x)}\right|\,dt.
+\]
+
+\begin{lemma}\label{lem:fourier}
+Let $D=D(x)>0$, $T>L\ge0$ and $p_P(k;x)\ge 1/T$.
+If $T^2 I\le LD$, then
+\[
+ \frac{[z^k]Q}{[z^k]P}\le e^{-D}(1+LD/T)<1.
+\]
+If $e^D>T$, the strict coefficient comparison holds without a bound on $I$.
+\end{lemma}
+\begin{proof}
+Integrating the difference against $e^{-ikt}$ gives
+$|p_Q(k;x)-p_P(k;x)|\le I$. Divide by $p_P(k;x)$ and use
+$[z^k]Q/[z^k]P=e^{-D}p_Q(k;x)/p_P(k;x)$ and $e^D>1+D$.
+For the last assertion use $p_Q(k;x)\le1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+Write $D=D(x)>0$. The logarithmic derivative with respect to $\log x$
+of each summand of \eqref{eq:kernel} lies between $-s$ and $s$.
+Also $E(ux)\ge u^s E(x)$ for $0<u\le1$. Integration gives
+\begin{equation}\label{eq:variance}
+ E(x)\le sD,\qquad
+ |V_P(x)-V_Q(x)|=|xE'(x)|\le s E(x)\le s^2D .
+\end{equation}
+
+\subsection*{Mass at the mean}
+Write $p_j=p_P(j;x)$. Log concavity and linear interpolation of $\log p_j$
+on its support give $\log p_k\ge\sum_j p_j\log p_j$ by Jensen's inequality.
+Compare $p_j$ with the probability on $\mathbb Z$ proportional to
+$\exp(-(j-k)^2/(2(1+V)))$. Nonnegativity of relative entropy gives
+\[
+ -\sum_j p_j\log p_j\le\tfrac12+\log(1+\sqrt{2\pi(1+V)}),
+\]
+where we used an integral bound for the sum of a decreasing Gaussian
+on each side of its mode. In particular $p_k\ge1/(10\sqrt{1+V})$.
+Put $T=10\sqrt{1+V}$. Lemma~\ref{lem:fourier} settles the case $e^D>T$.
+In the remaining case \eqref{eq:variance}
+implies $V_Q(x)\ge V/2$ and $|\mu_Q(x)-k|\le sD=O_s(\log V)$
+for sufficiently large $V$.
+
+\subsection*{The circle away from the negative axis}
+Set $U_A(w)=w^{-k}A(xw)/A(x)$ for $A=P,Q$. On the unit circle
+\begin{equation}\label{eq:decay}
+ |U_A(e^{it})|\le\exp\{-2V_A(x)\sin^2(t/2)\}.
+\end{equation}
+This follows by multiplying $|1-p+pe^{it}|^2=1-4p(1-p)\sin^2(t/2)$
+over the Bernoulli parameters. Continue $D$ analytically off the nonpositive
+real axis using the principal logarithm of each factor. There
+\[
+  U_P(w)=U_Q(w)\exp\{D(xw)-D\}.
+\]
+For any complex $u$, $|e^u-1|\le |u|\max(1,e^{\Re u})$ by integration.
+Thus the absolute difference is bounded by
+\begin{equation}\label{eq:both}
+ |U_P(w)-U_Q(w)|\le |D(xw)-D|\max\{|U_P(w)|,|U_Q(w)|\}.
+\end{equation}
+For $y\ge0$ we have $|1+ye^{it}|\ge(1+y)|\cos(t/2)|$.
+Fix $\delta=1/8$. On the arc $|t|\le\pi$ with $|1+e^{it}|\ge\delta/2$,
+integrating $iE(xe^{iu})$ from $u=0$ to $u=t$ gives
+$|D(xe^{it})-D|\le (4/\delta)^s |t|E(x)$.
+By \eqref{eq:variance}--\eqref{eq:both}, the integral of the absolute
+difference over this arc is at most
+$C_s D\int_{\mathbb R}|t|e^{-Vt^2/\pi^2}\,dt=O_s(D/V)$.
+
+\subsection*{The remaining arc}
+A bound independent of $D$ here could exceed the entire coefficient gap.
+We keep the factor $D$ by a maximum modulus argument. For $|1+w|\le\delta$
+write $w=\exp(h+it)$ with $|t|\le\pi$. Then $|h|\le1/6$ and
+$\sin^2(t/2)\ge1/2$. For real $u$, each Bernoulli variance at $xe^u$
+lies between $e^{-|u|}$ and $e^{|u|}$ times its value at $x$, directly
+from $ax/(1+ax)^2$. Taylor's formula in $h$ and \eqref{eq:decay} applied
+at $xe^h$ imply
+\[
+ \log |U_A(w)|\le |h|\,|\mu_A(x)-k|
+  +\tfrac12 h^2e^{|h|}V_A(x)-e^{-|h|}V_A(x)\le -V/4
+\]
+for sufficiently large $V$, with zeros understood by continuity.
+
+For nonreal $w$ in this disk, integration along the ray from zero gives
+\[
+ |D(xw)|\le|\cos(t/2)|^{-s}D(xe^h)
+       \le C_s|\Im w|^{-s}D .
+\]
+The first inequality follows term by term in \eqref{eq:kernel}. For the
+second, use $xD'(x)\le sD(x)$ and
+$|\Im w|\le2|w|\,|\cos(t/2)|$. On $|1+w|=\delta$ we have
+$|(1+w)^2-\delta^2|=2\delta|\Im w|$. Hence the function
+\[
+ ((1+w)^2-\delta^2)^s\bigl(U_P(w)-U_Q(w)\bigr)
+\]
+is bounded by $C_s D e^{-V/4}$ on the boundary by \eqref{eq:both} and
+continuity. It is analytic throughout the disk, which excludes zero.
+The maximum modulus principle and
+$|(1+w)^2-\delta^2|\ge3\delta^2/4$ for $|1+w|\le\delta/2$
+give the same bound, with a different constant, for $|U_P-U_Q|$ on
+the remaining arc.
+
+Since $|w^{-k}|=1$ on the circle, the two estimates give $I\le C_sD/V$.
+For $V\ge1$ this implies $T^2 I\le LD$ with $L=200C_s$. Taking $V$
+sufficiently large makes $T>L$. Lemma~\ref{lem:fourier} gives strict
+comparison and, upon changing the constant, \eqref{eq:relative}.
+\end{proof}
+
+Using only $p_Q(k;x)\le1$ in the coefficient identity gives a factor
+$10\sqrt{1+V}$ multiplying $e^{-D}$. In \eqref{eq:relative} the excess
+over one is bounded by $C_sD/\sqrt V$. This is why the comparison still
+works when the logarithmic gap $D$ is arbitrarily small.
+
+\section{Examples of the analytic criterion}\label{sec:link}
+
+\subsection*{Rooted forests revisited}
+Use the eigenvalues $\lambda_i$ of $L_G/d$ and $\theta_i$ of $L_H/d$
+in Theorem~\ref{thm:moore}. Put $P=P_\lambda$, $Q=P_\theta$, so coefficients
+of order $k$ are scaled by $d^{-k}$. Choose a list $T$ of $g$ nodes in
+$[0,2]$ containing the support of $\theta$. For odd $g=2s+1$ take zero
+and $s$ pairs of equal positive nodes. For even $g=2s$ take zero, two
+and $s-1$ pairs of equal interior nodes. The spectral bounds in the proof
+of Theorem~\ref{thm:moore} allow both choices, with extra pairs added as
+needed. Set
+\[
+ \omega(t)=(-1)^{g+1}\prod_{a\in T}(t-a)\ge0\qquad (0\le t\le2).
+\]
+For $f_x(t)=xt/(1+xt)$ there is a polynomial $p_x$ of degree less than $g$
+satisfying
+\[
+ f_x(t)-p_x(t)=
+ \frac{x^g\omega(t)}{(1+xt)\prod_{a\in T}(1+xa)}.
+\]
+Indeed, subtracting the right side from $f_x(t)$ cancels its pole at
+$t=-1/x$. The sums of $p_x$ over the two spectra agree by the moment
+equalities, and the error vanishes at every $\theta_i$. Consequently
+\[
+ E(x)=\sum_{i=1}^n
+ \frac{\omega(\lambda_i)x^g}{(1+\lambda_i x)\prod_{a\in T}(1+xa)}.
+\]
+For example, at $g=4$ we take $T=(0,1,1,2)$ and obtain
+$\omega(t)=t(t-1)^2(2-t)$.
+
+If every summand vanishes, both spectra are supported on the distinct nodes
+of $T$ and their multiplicities agree by the Vandermonde system for moments
+of orders $0,\ldots,g-1$. Otherwise, discarding zero terms and the factor
+for $a=0$ gives \eqref{eq:kernel} with $s$ there equal to $g$. Thus
+Theorem~\ref{thm:transfer} gives a second proof of strict comparison at
+sufficiently large variance, uniformly in $d$ and $r$ for each fixed girth.
+
+\subsection*{A reversal at small variance}
+Even if the quotient $P/Q$ is strictly increasing on the positive axis,
+individual coefficients can be ordered the other way. Take
+\[
+ P=(1+2z)^2(1+8z)(1+11z),\qquad
+ Q=(1+z)(1+4z)(1+6z)(1+12z).
+\]
+Direct expansion gives $P-Q=2z^2-4z^3+64z^4$ and
+\[
+ P'Q-PQ'=4z+34z^2+72z^3+2888z^4+20096z^5+28800z^6 .
+\]
+Thus $E(x)=x(P'Q-PQ')(x)/(P(x)Q(x))$ satisfies \eqref{eq:kernel} with
+$s=8$, yet $[z^3]P=428<432=[z^3]Q$. The saddle for $P$ at $k=3$
+has variance at most one, since there are four Bernoulli variables.
+
+\subsection*{Products with independently scaled factors}
+There is a useful way to apply Theorem~\ref{thm:transfer} using only
+inequalities on the positive real axis. It requires no common moments.
+
+\begin{corollary}\label{cor:products}
+Fix a finite family of pairs $(P_i,Q_i)$ of products of factors $1+az$
+with $a\ge0$. Suppose $(P_i/Q_i)'(x)>0$ for all $x>0$ and all $i$.
+Form the products
+\[
+ P(z)=A(z)\prod_{j=1}^N P_{i_j}(t_jz),\qquad
+ Q(z)=A(z)\prod_{j=1}^N Q_{i_j}(t_jz),
+\]
+where $N\ge1$, the indices may repeat, $t_j>0$ and $A$ is any product
+of factors $1+az$ with $a\ge0$. There is a constant $V_*$ depending only
+on the fixed family such that $[z^k]P>[z^k]Q$ whenever $\mu_P(x)=k\in\mathbb Z$
+and $V_P(x)\ge V_*$. If each $W_i=P_i'Q_i-P_iQ_i'$ has nonnegative
+coefficients and $\deg P_i,\deg Q_i\le b$, one may take $V_*=V_0(2b)$.
+\end{corollary}
+
+\begin{proof}
+Write $W_i(z)=z^a F(z)$ with $F(0)\ne0$. By assumption $F$ is positive
+on $[0,\infty)$ and has positive leading coefficient. Hence there is an
+integer $L\ge0$ for which $(1+z)^L F(z)$ has positive coefficients.
+This is the two-variable case of P\'olya's theorem applied to the
+homogenization of $F$ (see~\cite{PR}).
+
+For completeness, if $F(z)=\sum_{\ell=0}^h f_\ell z^\ell$, put $M=L+h$.
+With $(u)_j=u(u-1)\cdots(u-j+1)$, $(u)_0=1$, we have
+\[
+ \frac{[z^k](1+z)^L F(z)}{\binom Mk}
+ =\sum_{\ell=0}^h f_\ell\frac{(k)_\ell(M-k)_{h-\ell}}{(M)_h}
+ =\sum_{\ell=0}^h f_\ell u^\ell(1-u)^{h-\ell}+O_F(M^{-1}),
+ \qquad u=k/M .
+\]
+The error is uniform for $0\le k\le M$ by expanding the falling factorials.
+The last polynomial has a positive minimum on $[0,1]$, proving the claim.
+
+Now multiply numerator and denominator in
+$xW_i(x)/(P_i(x)Q_i(x))$ by $(1+x)^L$. This gives \eqref{eq:kernel}
+for the pair with a bound depending only on $i$. Substituting $t_jx$
+preserves the bound. Logarithmic derivatives add and the common factor
+$A$ cancels, so the maximum of the finitely many bounds works for $P,Q$.
+When the coefficients of $W_i$ are nonnegative we can use $L=0$ and
+both degrees in \eqref{eq:kernel} are at most $2b$.
+\end{proof}
+
+In particular, an arbitrary number of copies of the preceding example,
+each at its own positive scale, has no coefficient reversal at any saddle
+of variance at least $V_0(8)$, even after inclusion of a common factor.
+
+\subsection*{Formal verification}
+The \href{https://github.com/cosecantai/square-root-barrier}{Lean 4 development}
+proves the coefficient and ratio bounds, including strictness on the stated
+support, the expansion \eqref{eq:shift}, the determinant bound of
+Theorem~\ref{thm:forest}, the spectral comparison in Theorem~\ref{thm:moore}
+and the Fourier step in Lemma~\ref{lem:fourier}. The proofs of
+Corollary~\ref{cor:bernoulli}, the matrix--forest identity, the structure of
+Moore components and the uniform estimates in Theorem~\ref{thm:transfer}
+are given on paper.
+
+\subsection*{Use of AI tools}
+The proof strategy we extend in Section~\ref{sec:fourier} was proposed by
+cosecant.ai, an AI research agent, which produced the proof of the upper
+matching theorem~\cite{MM}. The agent cosecant.ai is a product of Coresource
+AI, Inc., with which the authors are affiliated.
+
+\begin{thebibliography}{DJPR}
+
+\bibitem[CS]{CS}
+P.~Chebotarev and E.~Shamis,
+\emph{Matrix-forest theorems},
+\href{https://arxiv.org/abs/math/0602575}{arXiv:math/0602575}.
+
+\bibitem[CDV]{CDV}
+C.~Courtois, M.~Denuit and S.~Van Bellegem,
+\href{https://doi.org/10.1016/j.aml.2006.02.006}{\emph{Discrete $s$-convex extremal distributions: Theory and applications}},
+Appl. Math. Lett. \textbf{19} (2006), 1367--1377.
+
+\bibitem[DJPR]{DJPR}
+E.~Davies, M.~Jenssen, W.~Perkins and B.~Roberts,
+\href{https://arxiv.org/abs/1704.07784}{\emph{Tight bounds on the coefficients of
+partition functions via stability}}, 2018.
+
+\bibitem[EJ]{EJ}
+G.~Exoo and R.~Jajcay,
+\emph{Dynamic cage survey},
+\href{https://doi.org/10.37236/37}{Electron. J. Combin., Dynamic Survey 16}.
+
+\bibitem[Hoe]{Hoeffding}
+W.~Hoeffding, \href{https://doi.org/10.1214/aoms/1177728178}{\emph{On the distribution of the number of successes in independent trials}},
+Ann. Math. Statist. \textbf{27} (1956), 713--721.
+
+\bibitem[Ili]{Ilic}
+A.~Ili\'c,
+\href{https://arxiv.org/abs/1104.4280}{\emph{On the ordering of trees by the
+Laplacian coefficients}}, 2011.
+
+\bibitem[KKR]{KKR}
+A.~Kova\v{c}ec, S.~Kuhlmann and C.~Riener,
+\href{https://arxiv.org/abs/1103.0430}{\emph{A note on extrema of linear
+combinations of elementary symmetric functions}}, Linear Multilinear Algebra
+\textbf{60} (2012), 219--224.
+
+\bibitem[LS]{LS}
+A.~Lien and R.~Schabert,
+\href{https://arxiv.org/abs/2402.05702}{\emph{Shellable slices of hyperbolic polynomials and the degree principle}}, 2024.
+
+\bibitem[MM]{MM}
+S.~Mani and P.~Mittal,
+\emph{The upper matching conjecture for all but finitely many regular graphs},
+\href{\repo/blob/v1.0/paper/upper_matching.pdf}{v1.0}.
+
+\bibitem[Mat]{Mattner}
+L.~Mattner,
+\emph{Extreme expectations of Bernoulli convolutions given their first few
+moments are attained at shifted convolutions of as few binomials},
+\href{https://arxiv.org/abs/2204.06040}{arXiv:2204.06040}.
+
+\bibitem[Meg]{Meg}
+I.~Meguerditchian,
+\href{https://doi.org/10.1007/BF02571438}{\emph{A theorem on the escape from the space of hyperbolic polynomials}},
+Math. Z. \textbf{211} (1992), 449--460.
+
+\bibitem[PR]{PR}
+V.~Powers and B.~Reznick,
+\emph{A new bound for P\'olya's theorem with applications to polynomials
+positive on polyhedra},
+\href{https://doi.org/10.1016/S0022-4049(00)00155-9}{J. Pure Appl. Algebra
+\textbf{164} (2001), 221--229}.
+
+\bibitem[XX]{XX}
+S.~Xu and K.~Xu,
+\href{https://arxiv.org/abs/2605.19707}{\emph{On asymptotic values for the
+minimum number of spanning forests in simple regular graphs}}, 2026.
+
+\end{thebibliography}
+\end{document}
