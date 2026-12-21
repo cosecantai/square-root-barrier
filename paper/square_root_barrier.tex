@@ -135,7 +135,18 @@ when $x\ne v$, $k\ge m$ and $e_k(v)>0$.
 \subsection*{Related results}
 For the first free coefficient, Meguerditchian~\cite{Meg} and Lien and Schabert~\cite[Theorem~2.12]{LS}
 describe extrema of this coefficient by alternating multiplicities on
-hyperbolic slices and their strata. Here all roots must lie in a given closed interval. Kova\v{c}ec, Kuhlmann and Riener~\cite[Theorem~2]{KKR} study
+hyperbolic slices and their strata. Here all roots must lie in a given closed interval.
+On the nonnegative orthant, Ursell~\cite{Ursell} described the boundary of
+the image of the power-sum map. Its points have unique preimages with
+alternating multiplicities~\cite[Theorem~2.4]{ABDR}. Bik, Czapli\'nski and
+Wageringel~\cite[Theorem~2.1]{BCW} prove the corresponding statement on the
+cube $[-1,1]^n$ for the first three power sums. These results concern the
+next power sum only. Rukhin~\cite{Rukhin} gives sharp bounds on one
+elementary symmetric function in terms of the preceding ones, without an
+interval constraint. For $m=2$ the comparison of all coefficients follows
+from Schur-concavity, and of all ratios from the concavity of
+$e_{k+1}/e_k$ due to Marcus and Lopes~\cite{ML}.
+Kova\v{c}ec, Kuhlmann and Riener~\cite[Theorem~2]{KKR} study
 linear combinations of elementary symmetric functions with prescribed
 initial coefficients. Mattner~\cite[Theorem~1.2]{Mattner} proves that on
 a box with $m-1$ prescribed power sums a symmetric multi-affine objective
@@ -325,13 +336,16 @@ the order inequalities imply $c_j\ge0$ for every $j$. Individual tests
 may have ties, as all polynomials of degree less than $m$ do.
 
 For $m=2$ and mean $\mu$, the selection criterion gives $p_i^+=\mu/n$
-for all $i$, recovering Hoeffding's comparison~\cite{Hoeffding}. The lower
+for all $i$, recovering Hoeffding's comparison~\cite{Hoeffding}. For $m=2$
+the convex order follows majorization of the success probabilities, as
+shown by Karlin and Novikoff~\cite{KN} and Gleser~\cite{Gleser}. The lower
 list has $\lfloor\mu\rfloor$ ones, the fractional part of $\mu$ if nonzero
 and zeros elsewhere.
 
 For each fixed test function, Mattner~\cite[Theorem~1.1]{Mattner} gives
 an optimizer with at most $m-1$ distinct interior probabilities. Here one
-pair works for all $m$-convex tests. The extrema over all laws on
+pair works for all $m$-convex tests. Discrete $s$-convex orders were
+introduced by Denuit and Lef\`evre~\cite{DL}. The extrema over all laws on
 $\{0,\ldots,n\}$ with the same moments~\cite{CDV} can differ from ours.
 
 \subsection*{Three trials with fixed mean and variance}
@@ -832,6 +846,17 @@ AI, Inc., with which the authors are affiliated.
 
 \begin{thebibliography}{DJPR}
 
+\bibitem[ABDR]{ABDR}
+J.~Acevedo, G.~Blekherman, S.~Debus and C.~Riener,
+\href{https://arxiv.org/abs/2303.09512}{\emph{The wonderful geometry of the
+Vandermonde map}}, arXiv:2303.09512.
+
+\bibitem[BCW]{BCW}
+A.~Bik, A.~Czapli\'nski and M.~Wageringel,
+\href{https://doi.org/10.1007/s13348-020-00281-7}{\emph{Semi-algebraic properties
+of Minkowski sums of a twisted cubic segment}}, Collect. Math. \textbf{72}
+(2021), 87--107.
+
 \bibitem[CS]{CS}
 P.~Chebotarev and E.~Shamis,
 \emph{Matrix-forest theorems},
@@ -841,6 +866,13 @@ P.~Chebotarev and E.~Shamis,
 C.~Courtois, M.~Denuit and S.~Van Bellegem,
 \href{https://doi.org/10.1016/j.aml.2006.02.006}{\emph{Discrete $s$-convex extremal distributions: Theory and applications}},
 Appl. Math. Lett. \textbf{19} (2006), 1367--1377.
+
+\bibitem[DL]{DL}
+M.~Denuit and C.~Lef\`evre,
+\href{https://doi.org/10.1016/S0167-6687(97)00010-3}{\emph{Some new classes of
+stochastic order relations among arithmetic random variables, with
+applications in actuarial sciences}}, Insurance Math. Econom. \textbf{20}
+(1997), 197--213.
 
 \bibitem[DJPR]{DJPR}
 E.~Davies, M.~Jenssen, W.~Perkins and B.~Roberts,
@@ -852,6 +884,12 @@ G.~Exoo and R.~Jajcay,
 \emph{Dynamic cage survey},
 \href{https://doi.org/10.37236/37}{Electron. J. Combin., Dynamic Survey 16}.
 
+\bibitem[Gle]{Gleser}
+L.~J.~Gleser,
+\href{https://doi.org/10.1214/aop/1176996461}{\emph{On the distribution of the
+number of successes in independent trials}}, Ann. Probab. \textbf{3} (1975),
+182--188.
+
 \bibitem[Hoe]{Hoeffding}
 W.~Hoeffding, \href{https://doi.org/10.1214/aoms/1177728178}{\emph{On the distribution of the number of successes in independent trials}},
 Ann. Math. Statist. \textbf{27} (1956), 713--721.
@@ -860,6 +898,11 @@ Ann. Math. Statist. \textbf{27} (1956), 713--721.
 A.~Ili\'c,
 \href{https://arxiv.org/abs/1104.4280}{\emph{On the ordering of trees by the
 Laplacian coefficients}}, 2011.
+
+\bibitem[KN]{KN}
+S.~Karlin and A.~Novikoff,
+\href{https://doi.org/10.2140/pjm.1963.13.1251}{\emph{Generalized convex
+inequalities}}, Pacific J. Math. \textbf{13} (1963), 1251--1279.
 
 \bibitem[KKR]{KKR}
 A.~Kova\v{c}ec, S.~Kuhlmann and C.~Riener,
@@ -875,6 +918,11 @@ A.~Lien and R.~Schabert,
 S.~Mani and P.~Mittal,
 \emph{The upper matching conjecture for all but finitely many regular graphs},
 \href{\repo/blob/v1.0/paper/upper_matching.pdf}{v1.0}.
+
+\bibitem[ML]{ML}
+M.~Marcus and L.~Lopes,
+\href{https://doi.org/10.4153/CJM-1957-037-9}{\emph{Inequalities for symmetric
+functions and Hermitian matrices}}, Canad. J. Math. \textbf{9} (1957), 305--312.
 
 \bibitem[Mat]{Mattner}
 L.~Mattner,
@@ -893,6 +941,16 @@ V.~Powers and B.~Reznick,
 positive on polyhedra},
 \href{https://doi.org/10.1016/S0022-4049(00)00155-9}{J. Pure Appl. Algebra
 \textbf{164} (2001), 221--229}.
+
+\bibitem[Ruk]{Rukhin}
+A.~L.~Rukhin,
+\href{https://doi.org/10.1016/j.laa.2014.01.010}{\emph{Bounds on elementary
+symmetric functions}}, Linear Algebra Appl. \textbf{448} (2014), 329--342.
+
+\bibitem[Urs]{Ursell}
+H.~D.~Ursell,
+\href{https://doi.org/10.1112/plms/s3-9.3.432}{\emph{Inequalities between sums
+of powers}}, Proc. London Math. Soc. (3) \textbf{9} (1959), 432--450.
 
 \bibitem[XX]{XX}
 S.~Xu and K.~Xu,
